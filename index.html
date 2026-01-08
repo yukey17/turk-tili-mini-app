@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Turkish Simulation 🇹🇷</title>
+
+  <!-- Telegram Mini App SDK -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      font-size: 22px;
+    }
+
+    p {
+      font-size: 14px;
+      color: #555;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px;
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      background-color: #2aabee;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:active {
+      background-color: #1e90cc;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Turkish Simulation🇹🇷</h1>
+    <p>Turkish Simulation🇹🇷</p>
+
+    <button onclick="showTelegramUser()">
+      Telegram foydalanuvchini ko‘rish
+    </button>
+  </div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+
+    function showTelegramUser() {
+      const user = tg.initDataUnsafe.user;
+
+      if (!user) {
+        alert("Telegram user topilmadi");
+        return;
+      }
+
+      alert(
+        "ID: " + user.id + "\n" +
+        "Ism: " + (user.first_name || "") + "\n" +
+        "Username: @" + (user.username || "")
+      );
+    }
+  </script>
+
+</body>
+</html>
